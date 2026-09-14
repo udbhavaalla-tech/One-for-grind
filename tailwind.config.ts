@@ -9,22 +9,22 @@ const config: Config = {
   theme: {
     extend: {
       colors: {
-        background: "#0a0a0a",
-        surface: "#121212",
+        background: "#080b1b",
+        surface: "#101631",
         primary: {
           DEFAULT: "#00f2ff",
-          foreground: "#0a0a0a",
-          muted: "#00a8b3",
+          foreground: "#07101c",
+          muted: "#1aa6b3",
         },
         secondary: {
-          DEFAULT: "#39ff14",
-          foreground: "#0a0a0a",
-          muted: "#2bc40d",
+          DEFAULT: "#ff4fd8",
+          foreground: "#16071c",
+          muted: "#bf35a2",
         },
-        border: "#262626",
+        border: "#2c4070",
         muted: {
-          DEFAULT: "#9ca3af",
-          foreground: "#d1d5db",
+          DEFAULT: "#93a7c9",
+          foreground: "#d5e2ff",
         },
       },
       fontFamily: {

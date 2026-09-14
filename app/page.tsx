@@ -7,6 +7,7 @@ import ToolGrid from '@/components/home/ToolGrid';
 import Pathway from '@/components/home/Pathway';
 import Philosophy from '@/components/home/Philosophy';
 import Newsletter from '@/components/home/Newsletter';
+import ScrollPortfolio from '@/components/home/ScrollPortfolio';
 
 export default function HomePage() {
   return (
@@ -14,6 +15,7 @@ export default function HomePage() {
       <Hero />
       <ActionCards />
       <FeaturedResources />
+      <ScrollPortfolio />
       <ProjectShowcase />
       <OpportunityList />
       <ToolGrid />
