@@ -52,14 +52,50 @@ body {
   background: var(--muted);
 }
 
+@keyframes pulse-glow {
+  0%, 100% { opacity: 0.5; }
+  50% { opacity: 1; }
+}
+
+.animate-pulse-glow {
+  animation: pulse-glow 3s cubic-bezier(0.4, 0, 0.6, 1) infinite;
+}
+
 .grind-card {
-  @apply bg-surface border border-border rounded-lg transition-all duration-200 hover:border-primary/50;
+  @apply bg-surface border border-border rounded-lg transition-all duration-300 relative overflow-hidden;
+}
+
+.grind-card::before {
+  content: '';
+  @apply absolute top-0 left-0 w-2 h-2 border-t-2 border-l-2 border-primary/0 transition-all duration-300;
+}
+
+.grind-card:hover::before {
+  @apply border-primary/50;
+}
+
+.grind-card::after {
+  content: '';
+  @apply absolute bottom-0 right-0 w-2 h-2 border-b-2 border-r-2 border-primary/0 transition-all duration-300;
+}
+
+.grind-card:hover::after {
+  @apply border-primary/50;
+}
+
+.grind-card:hover {
+  @apply border-primary/30 shadow-[0_0_20px_rgba(0,242,255,0.1)];
 }
 
 .grind-button-primary {
-  @apply bg-primary text-primary-foreground px-4 py-2 rounded-md font-medium hover:bg-primary/90 transition-colors;
+  @apply bg-primary text-primary-foreground px-4 py-2 rounded-md font-medium transition-all duration-300 active:scale-95 hover:shadow-[0_0_15px_rgba(0,242,255,0.4)] hover:bg-primary/90;
 }
 
 .grind-button-secondary {
-  @apply border border-border text-foreground px-4 py-2 rounded-md font-medium hover:bg-surface transition-colors;
+  @apply border border-border text-foreground px-4 py-2 rounded-md font-medium transition-all duration-300 active:scale-95 hover:bg-surface hover:border-primary/50;
 }
+
+.hud-label {
+  @apply font-mono text-[10px] uppercase tracking-widest text-muted/60;
+}
+

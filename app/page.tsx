@@ -4,7 +4,7 @@ import FeaturedResources from '@/components/home/FeaturedResources';
 import ProjectShowcase from '@/components/home/ProjectShowcase';
 import OpportunityList from '@/components/home/OpportunityList';
 import ToolGrid from '@/components/home/ToolGrid';
-import Pathway from '@/components/home/Pathway';
+import LearningRoadmap from '@/components/home/LearningRoadmap';
 import Philosophy from '@/components/home/Philosophy';
 import Newsletter from '@/components/home/Newsletter';
 
@@ -17,9 +17,10 @@ export default function HomePage() {
       <ProjectShowcase />
       <OpportunityList />
       <ToolGrid />
-      <Pathway />
+      <LearningRoadmap />
       <Philosophy />
       <Newsletter />
     </div>
   );
 }
+
