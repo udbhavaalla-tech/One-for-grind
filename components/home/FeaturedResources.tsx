@@ -11,7 +11,7 @@ export default function FeaturedResources() {
           <h2 className="text-3xl font-bold tracking-tight">Featured Resources</h2>
           <p className="text-muted mt-2">Curated high-quality learning materials.</p>
         </div>
-        <Link href="/resources" className="text-primary text-sm font-medium hover:underline">
+        <Link href="/learn" className="text-primary text-sm font-medium hover:underline">
           View All &rarr;
         </Link>
       </div>

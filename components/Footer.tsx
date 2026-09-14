@@ -29,7 +29,7 @@ export default function Footer() {
             <ul className="space-y-2">
               <li><Link href="/opportunities" className="text-sm text-muted hover:text-primary transition-colors">Opportunities</Link></li>
               <li><Link href="/tools" className="text-sm text-muted hover:text-primary transition-colors">Tools</Link></li>
-              <li><Link href="/resources" className="text-sm text-muted hover:text-primary transition-colors">Resources</Link></li>
+              <li><Link href="/learn" className="text-sm text-muted hover:text-primary transition-colors">Resources</Link></li>
               <li><Link href="/about" className="text-sm text-muted hover:text-primary transition-colors">About</Link></li>
             </ul>
           </div>

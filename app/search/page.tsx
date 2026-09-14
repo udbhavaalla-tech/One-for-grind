@@ -68,7 +68,7 @@ export default function SearchPage({ searchParams }: { searchParams: { q?: strin
                     <Link
                       key={item.id}
                       href={
-                        type === 'resource' ? '/resources' :
+                        type === 'resource' ? '/learn' :
                         type === 'project' ? `/build/${item.id}` :
                         type === 'tool' ? '/tools' : '/opportunities'
                       }

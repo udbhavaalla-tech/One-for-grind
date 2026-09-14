@@ -11,7 +11,7 @@ const navLinks = [
   { name: 'Invest', href: '/invest' },
   { name: 'Opportunities', href: '/opportunities' },
   { name: 'Tools', href: '/tools' },
-  { name: 'Resources', href: '/resources' },
+  { name: 'Resources', href: '/learn' },
 ];
 
 export default function Navbar() {

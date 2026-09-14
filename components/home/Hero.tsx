@@ -20,7 +20,7 @@ export default function Hero() {
           A curated student hub for learning resources, practical projects, useful tools, opportunities and ways to turn skills into real-world value.
         </p>
         <div className="flex flex-col sm:flex-row justify-center items-center gap-4">
-          <Link href="/resources" className="grind-button-primary text-lg px-8 py-3 w-full sm:w-auto">
+          <Link href="/learn" className="grind-button-primary text-lg px-8 py-3 w-full sm:w-auto">
             Explore Resources
           </Link>
           <Link href="/build" className="grind-button-secondary text-lg px-8 py-3 w-full sm:w-auto">
