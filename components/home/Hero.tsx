@@ -1,4 +1,7 @@
-import Link from 'next/link';
+
+"use client";
+import Link from "next/link";
+import AnimationVisuals from "@/components/home/AnimationVisuals";
 
 export default function Hero() {
   return (
@@ -28,6 +31,11 @@ export default function Hero() {
           </Link>
         </div>
 
+        {/* The Magical Animations Section */}
+        <div className="mt-16 relative">
+          <AnimationVisuals />
+        </div>
+
         {/* Journey Visual */}
         <div className="mt-20 flex flex-wrap justify-center items-center gap-4 md:gap-8 text-sm font-mono uppercase tracking-widest">
           <span className="text-foreground">Learn</span>
@@ -42,3 +50,4 @@ export default function Hero() {
     </section>
   );
 }
+
