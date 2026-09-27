@@ -1,5 +1,8 @@
-import Link from 'next/link';
-import Reveal from '@/components/ui/Reveal';
+
+"use client";
+import Link from "next/link";
+import Reveal from "@/components/ui/Reveal";
+import AnimationVisuals from "@/components/home/AnimationVisuals";
 
 export default function Hero() {
   return (
@@ -27,7 +30,7 @@ export default function Hero() {
           </p>
         </Reveal>
         <Reveal delay={0.6}>
-          <div className="flex flex-col sm:flex-row justify-center items-center gap-4">
+          <div className="flex flex-col sm:flex-row justify-center items-center gap-4 md:gap-8">
             <Link href="/learn" className="grind-button-primary text-lg px-8 py-3 w-full sm:w-auto">
               Explore Resources
             </Link>
@@ -37,17 +40,22 @@ export default function Hero() {
           </div>
         </Reveal>
 
-        {/* Journey Visual */}
+        {/* The Magical Animations Section */}
+        <div className="mt-16 relative">
+          <AnimationVisuals />
+        </div>
+
         <Reveal delay={0.8} className="mt-20 flex flex-wrap justify-center items-center gap-4 md:gap-8 text-sm font-mono uppercase tracking-widest">
           <span className="text-foreground">Learn</span>
-          <span className="text-primary">→</span>
+          <span className="text-primary">→</</span>
           <span className="text-foreground">Build</span>
-          <span className="text-primary">→</span>
+          <span className="text-primary">→</</span>
           <span className="text-foreground">Earn</span>
-          <span className="text-primary">→</span>
+          <span className="text-primary">→</</span>
           <span className="text-secondary font-bold">Grow</span>
         </Reveal>
       </div>
     </section>
   );
 }
+
