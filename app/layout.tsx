@@ -1,12 +1,10 @@
 
-"use client";
 import type { Metadata } from "next";
 import { Geist, Geist_Mono } from "next/font/google";
 import "./globals.css";
 import Navbar from "@/components/Navbar";
 import Footer from "@/components/Footer";
 import ClientLayout from "@/components/ClientLayout";
-import CursorTracker from "@/components/ui/CursorTracker";
 
 const geistSans = Geist({
   variable: "--font-geist-sans",
@@ -36,12 +34,11 @@ export default function RootLayout({
   return (
     <html lang="en" className={`${geistSans.variable} ${geistMono.variable} h-full antialiased`}>
       <body className="min-h-full flex flex-col bg-background text-foreground">
-        <CursorTracker />
-        <Navbar />
         <ClientLayout>
+          <Navbar />
           {children}
+          <Footer />
         </ClientLayout>
-        <Footer />
       </body>
     </html>
   );
