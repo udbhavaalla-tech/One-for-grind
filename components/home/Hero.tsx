@@ -47,11 +47,11 @@ export default function Hero() {
 
         <Reveal delay={0.8} className="mt-20 flex flex-wrap justify-center items-center gap-4 md:gap-8 text-sm font-mono uppercase tracking-widest">
           <span className="text-foreground">Learn</span>
-          <span className="text-primary">→</</span>
+          <span className="text-primary">&rarr;</span>
           <span className="text-foreground">Build</span>
-          <span className="text-primary">→</</span>
+          <span className="text-primary">&rarr;</span>
           <span className="text-foreground">Earn</span>
-          <span className="text-primary">→</</span>
+          <span className="text-primary">&rarr;</span>
           <span className="text-secondary font-bold">Grow</span>
         </Reveal>
       </div>
