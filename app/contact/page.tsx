@@ -1,16 +1,14 @@
-import type { Metadata } from 'next';
+import type { Metadata } from "next";
+import DirectoryIntro from "@/components/DirectoryIntro";
 
-export const metadata: Metadata = {
-  title: 'Contact | One for Grind',
-};
+export const metadata: Metadata = { title: "Contact" };
 
 export default function ContactPage() {
   return (
-    <div className="py-12 px-4 max-w-3xl mx-auto">
-      <h1 className="text-4xl font-bold tracking-tight mb-6">Contact</h1>
-      <p className="text-muted leading-relaxed">
-        Questions, corrections, or useful resources are welcome. Contact details will be added here as the project grows.
-      </p>
+    <div className="prose-shell">
+      <DirectoryIntro label="Contact" title="Contact" description="Questions, corrections and useful resources are welcome." />
+      <p className="detail-copy">Contact details will be added here as the project grows.</p>
     </div>
   );
 }
+

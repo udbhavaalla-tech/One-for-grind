@@ -1,16 +1,14 @@
-import type { Metadata } from 'next';
+import type { Metadata } from "next";
+import DirectoryIntro from "@/components/DirectoryIntro";
 
-export const metadata: Metadata = {
-  title: 'Terms | One for Grind',
-};
+export const metadata: Metadata = { title: "Terms" };
 
 export default function TermsPage() {
   return (
-    <div className="py-12 px-4 max-w-3xl mx-auto">
-      <h1 className="text-4xl font-bold tracking-tight mb-6">Terms</h1>
-      <p className="text-muted leading-relaxed">
-        The resources on One for Grind are provided for general educational purposes. Check linked providers for current details, pricing, and eligibility before relying on them.
-      </p>
+    <div className="prose-shell">
+      <DirectoryIntro label="Information" title="Terms" description="About using the field guide." />
+      <p className="detail-copy">The resources on One for Grind are provided for general educational purposes. Check linked providers for current details, pricing and eligibility before relying on them.</p>
     </div>
   );
 }
+

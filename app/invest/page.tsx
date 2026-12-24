@@ -1,3 +1,4 @@
+import DirectoryIntro from "@/components/DirectoryIntro";
 export default function InvestPage() {
   const topics = [
     {
@@ -23,13 +24,8 @@ export default function InvestPage() {
   ];
 
   return (
-    <div className="py-12 px-4 max-w-5xl mx-auto">
-      <div className="mb-12 text-center">
-        <h1 className="text-4xl font-bold tracking-tight mb-4">Invest</h1>
-        <p className="text-muted max-w-2xl mx-auto">
-          Educational content on financial literacy. Understanding how money works is a critical life skill.
-        </p>
-      </div>
+    <div className="page-shell">
+      <DirectoryIntro label="Invest" title="Personal finance foundations" description="Explore the basics of money, risk and long-term financial planning." />
 
       <div className="grid grid-cols-1 md:grid-cols-2 gap-8 mb-16">
         {topics.map((topic) => (
@@ -62,3 +58,4 @@ export default function InvestPage() {
     </div>
   );
 }
+

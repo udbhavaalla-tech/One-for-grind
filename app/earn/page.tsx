@@ -1,3 +1,4 @@
+import DirectoryIntro from "@/components/DirectoryIntro";
 const earnCategories = [
   {
     title: 'Freelancing',
@@ -27,13 +28,8 @@ const earnCategories = [
 
 export default function EarnPage() {
   return (
-    <div className="py-12 px-4 max-w-7xl mx-auto">
-      <div className="mb-12 text-center">
-        <h1 className="text-4xl font-bold tracking-tight mb-4">Earn</h1>
-        <p className="text-muted max-w-2xl mx-auto">
-          Focus on developing legitimate skills that create value. We believe in earning through capability, not shortcuts.
-        </p>
-      </div>
+    <div className="page-shell">
+      <DirectoryIntro label="Earn" title="Earning through skills" description="Explore practical ways to create value with skills, a portfolio and real work." />
 
       {/* Pathway Section */}
       <div className="mb-20">
@@ -107,3 +103,4 @@ export default function EarnPage() {
     </div>
   );
 }
+

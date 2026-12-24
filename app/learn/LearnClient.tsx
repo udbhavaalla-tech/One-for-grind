@@ -1,71 +1,41 @@
 "use client";
 
-import React, { useState, useMemo } from 'react';
-import { resources } from '@/data/resources';
-import { categories } from '@/data/categories';
-import ResourceFilters from '@/components/learn/ResourceFilters';
-import ResourceCard from '@/components/learn/ResourceCard';
+import { useState } from "react";
+import { resources } from "@/data/resources";
+import DirectoryIntro from "@/components/DirectoryIntro";
+import DirectoryCard from "@/components/DirectoryCard";
+import { SearchField, FilterSelect } from "@/components/DirectoryFilters";
 
 export default function LearnClient() {
-  const [filters, setFilters] = useState({
-    search: '',
-    category: 'all',
-    difficulty: 'all',
-    pricing: 'all',
-  });
-
-  const filteredResources = useMemo(() => {
-    return resources.filter(res => {
-      const matchesSearch = res.title.toLowerCase().includes(filters.search.toLowerCase()) ||
-                            res.description.toLowerCase().includes(filters.search.toLowerCase());
-      const matchesCategory = filters.category === 'all' || res.category === filters.category;
-      const matchesDifficulty = filters.difficulty === 'all' || res.difficulty === filters.difficulty;
-      const matchesPricing = filters.pricing === 'all' || (filters.pricing === 'free' ? !res.price : !!res.price);
-
-      return matchesSearch && matchesCategory && matchesDifficulty && matchesPricing;
-    });
-  }, [filters]);
-
-  const categoryList = categories.map(cat => cat.name);
-
+  const [search, setSearch] = useState("");
+  const [category, setCategory] = useState("all");
+  const [level, setLevel] = useState("all");
+  const [pricing, setPricing] = useState("all");
+  const categories = [...new Set(resources.map(resource => resource.category))].sort();
+  const query = search.trim().toLowerCase();
+  const filtered = resources.filter(resource =>
+    (!query || [resource.title, resource.description, resource.provider, ...resource.tags].join(" ").toLowerCase().includes(query)) &&
+    (category === "all" || resource.category === category) &&
+    (level === "all" || resource.difficulty === level) &&
+    (pricing === "all" || (pricing === "paid" ? !!resource.price : !resource.price))
+  );
   return (
-    <div className="py-12 px-4 max-w-7xl mx-auto">
-      <div className="mb-12">
-        <h1 className="text-4xl font-bold tracking-tight mb-4">Learn</h1>
-        <p className="text-muted">Discover high-quality resources to build your technical capability.</p>
+    <div className="page-shell">
+      <DirectoryIntro label="Learn" title="Resource library" description="Courses, books and guides selected to help you build practical skills." />
+      <div className="directory-filter">
+        <SearchField value={search} onChange={setSearch} placeholder="Search resources" />
+        <FilterSelect label="Topic" value={category} onChange={setCategory} options={[{ value: "all", label: "All topics" }, ...categories.map(value => ({ value, label: value }))]} />
+        <FilterSelect label="Level" value={level} onChange={setLevel} options={[{ value: "all", label: "All levels" }, ...["Beginner", "Intermediate", "Advanced"].map(value => ({ value, label: value }))]} />
+        <FilterSelect label="Pricing" value={pricing} onChange={setPricing} options={[{ value: "all", label: "All pricing" }, { value: "free", label: "Free / no listed price" }, { value: "paid", label: "Paid" }]} />
       </div>
-
-      <div className="grid grid-cols-1 lg:grid-cols-4 gap-8">
-        <aside className="lg:col-span-1">
-          <ResourceFilters
-            filters={filters}
-            setFilters={setFilters}
-            categories={categoryList}
-          />
-        </aside>
-
-        <main className="lg:col-span-3">
-          {filteredResources.length > 0 ? (
-            <div className="grid grid-cols-1 md:grid-cols-2 gap-6">
-              {filteredResources.map(res => (
-                <ResourceCard key={res.id} resource={res} />
-              ))}
-            </div>
-          ) : (
-            <div className="flex flex-col items-center justify-center py-20 text-center bg-surface border border-border rounded-xl">
-              <div className="text-4xl mb-4">🔍</div>
-              <h3 className="text-xl font-bold mb-2">No resources found</h3>
-              <p className="text-muted mb-6">Try adjusting your filters or search term.</p>
-              <button
-                onClick={() => setFilters({ search: '', category: 'all', difficulty: 'all', pricing: 'all' })}
-                className="text-primary text-sm font-bold hover:underline"
-              >
-                Reset all filters
-              </button>
-            </div>
-          )}
-        </main>
-      </div>
+      <p className="result-count" aria-live="polite">{filtered.length} resources</p>
+      {filtered.length ? <div className="directory-layout">{filtered.map(resource => (
+        <DirectoryCard key={resource.id} label={resource.category + " · " + resource.format} title={resource.title}
+          description={resource.description} meta={resource.difficulty}
+          href={resource.affiliateUrl && !resource.affiliateUrl.includes("example-affiliate-link") ? resource.affiliateUrl : resource.url}
+          action={"Explore at " + resource.provider} external />
+      ))}</div> : <div className="empty-state">No resources match your filters.</div>}
     </div>
   );
 }
+

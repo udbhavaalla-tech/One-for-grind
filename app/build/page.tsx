@@ -1,47 +1,27 @@
 "use client";
 
-import React, { useState, useMemo } from 'react';
-import { projects } from '@/data/projects';
-import ProjectCard from '@/components/build/ProjectCard';
+import { useState } from "react";
+import { projects } from "@/data/projects";
+import DirectoryIntro from "@/components/DirectoryIntro";
+import DirectoryCard from "@/components/DirectoryCard";
+import { FilterSelect } from "@/components/DirectoryFilters";
 
 export default function BuildPage() {
-  const [filter, setFilter] = useState('all');
-
-  const filteredProjects = useMemo(() => {
-    if (filter === 'all') return projects;
-    return projects.filter(p => p.category === filter);
-  }, [filter]);
-
-  const categories = ['all', ...new Set(projects.map(p => p.category))];
-
+  const [category, setCategory] = useState("all");
+  const categories = [...new Set(projects.map(project => project.category))];
+  const filtered = projects.filter(project => category === "all" || project.category === category);
   return (
-    <div className="py-12 px-4 max-w-7xl mx-auto">
-      <div className="mb-12">
-        <h1 className="text-4xl font-bold tracking-tight mb-4">Build</h1>
-        <p className="text-muted">Turn your knowledge into real-world projects.</p>
+    <div className="page-shell">
+      <DirectoryIntro label="Build" title="Project workshop" description="Turn what you know into something tangible with guided projects, from first prototypes to more ambitious builds." />
+      <div className="directory-filter">
+        <FilterSelect label="Project category" value={category} onChange={setCategory} options={[{ value: "all", label: "All categories" }, ...categories.map(value => ({ value, label: value }))]} />
       </div>
-
-      <div className="flex flex-wrap gap-2 mb-12">
-        {categories.map(cat => (
-          <button
-            key={cat}
-            onClick={() => setFilter(cat)}
-            className={`px-4 py-1.5 rounded-full text-xs font-mono transition-all border ${
-              filter === cat
-                ? 'bg-secondary text-secondary-foreground border-secondary'
-                : 'bg-surface text-muted border-border hover:border-primary'
-            }`}
-          >
-            {cat.toUpperCase()}
-          </button>
-        ))}
-      </div>
-
-      <div className="grid grid-cols-1 md:grid-cols-2 lg:grid-cols-3 gap-6">
-        {filteredProjects.map(proj => (
-          <ProjectCard key={proj.id} project={proj} />
-        ))}
-      </div>
+      <p className="result-count" aria-live="polite">{filtered.length} projects</p>
+      <div className="directory-layout">{filtered.map(project => (
+        <DirectoryCard key={project.id} label={project.category + " · " + project.difficulty} title={project.title}
+          description={project.description} meta={project.estimatedTime} href={"/build/" + project.id} action="View project guide" />
+      ))}</div>
     </div>
   );
 }
+
