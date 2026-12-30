@@ -13,19 +13,19 @@ const AnimationVisuals = () => {
             key={`cloud-${i}`}
             className="absolute bg-white/30 rounded-full blur-3xl"
             style={{
-              width: Math.random() * 200 + 100,
-              height: Math.random() * 100 + 50,
-              left: `${Math.random() * 100}%`,
-              top: `${Math.random() * 100}%`,
+              width: 100 + (i * 37 % 200),
+              height: 50 + (i * 23 % 100),
+              left: `${(i * 31 + 13) % 100}%`,
+              top: `${(i * 19 + 7) % 100}%`,
             }}
             animate={{
-              x: [0, Math.random() * 100 - 50, 0],
-              y: [0, Math.random() * 100 - 50, 0],
+              x: [0, (i * 17 + 11) % 100 - 50, 0],
+              y: [0, (i * 29 + 3) % 100 - 50, 0],
               scale: [1, 1.2, 1],
               opacity: [0.3, 0.6, 0.3],
             }}
             transition={{
-              duration: Math.random() * 10 + 10,
+              duration: 10 + (i * 7 % 10),
               repeat: Infinity,
               ease: "easeInOut",
             }}
@@ -71,9 +71,9 @@ const AnimationVisuals = () => {
                 transition={{ duration: 3, repeat: Infinity, ease: "linear" }}
                 className="overflow-hidden whitespace-nowrap border-r-2 border-green-400"
               >
-                <div>const student = "Excellent";</div>
+                <div>const student = &quot;Excellent&quot;;</div>
                 <div>function grow() {"{"}</div>
-                <div>  return "Success";</div>
+                <div>  return &quot;Success&quot;;</div>
                 <div>{"}"}</div>
               </motion.div>
             </div>

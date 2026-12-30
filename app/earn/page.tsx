@@ -1,4 +1,5 @@
 import DirectoryIntro from "@/components/DirectoryIntro";
+import IncomeProgression from "@/components/IncomeProgression";
 const earnCategories = [
   {
     title: 'Freelancing',
@@ -31,27 +32,7 @@ export default function EarnPage() {
     <div className="page-shell">
       <DirectoryIntro label="Earn" title="Earning through skills" description="Explore practical ways to create value with skills, a portfolio and real work." />
 
-      {/* Pathway Section */}
-      <div className="mb-20">
-        <div className="text-center mb-10">
-          <h2 className="text-2xl font-bold">The Capability-to-Income Pipeline</h2>
-        </div>
-        <div className="grid grid-cols-1 md:grid-cols-5 gap-4">
-          {[
-            { step: 'SKILL', desc: 'Master a tool or concept', color: 'text-primary' },
-            { step: 'PORTFOLIO', desc: 'Curate your best work', color: 'text-primary' },
-            { step: 'PROOF OF WORK', desc: 'Document the "how"', color: 'text-primary' },
-            { step: 'CLIENT', desc: 'Provide real value', color: 'text-primary' },
-            { step: 'INCOME', desc: 'Get paid for capability', color: 'text-secondary' },
-          ].map((item, i) => (
-            <div key={i} className="grind-card p-6 text-center relative">
-              <h3 className={`font-bold text-lg mb-2 ${item.color}`}>{item.step}</h3>
-              <p className="text-xs text-muted">{item.desc}</p>
-              {i < 4 && <span className="hidden md:block absolute -right-3 top-1/2 -translate-y-1/2 text-primary">→</span>}
-            </div>
-          ))}
-        </div>
-      </div>
+      <IncomeProgression />
 
       {/* Category Grid */}
       <div className="grid grid-cols-1 md:grid-cols-2 gap-8 mb-20">

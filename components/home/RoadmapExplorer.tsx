@@ -26,19 +26,22 @@ export default function RoadmapExplorer() {
           ))}
         </div>
         <div id="roadmap-panel" className="roadmap-panel" aria-live="polite">
-          <div className="meta-label">{stage.status} / Stage 0{roadmap.indexOf(stage) + 1}</div>
-          <h3>{stage.title}</h3>
-          <p>{stage.description}</p>
-          <div className="roadmap-skills">{stage.skills.map(skill => <span className="chip" key={skill}>{skill}</span>)}</div>
-          <div className="roadmap-resources">
-            <div className="meta-label">Suggested resources</div>
-            {stage.resources.map(resource => (
-              <a className="text-link" key={resource.url} href={resource.url} target="_blank" rel="noreferrer">{resource.title} <ArrowUpRight size={15} /></a>
-            ))}
+          <div className="motion-progress" aria-hidden="true"><span style={{ transform: "scaleX(" + ((roadmap.indexOf(stage) + 1) / roadmap.length) + ")" }} /></div>
+          <div key={stage.id} className="stage-content">
+            <div className="meta-label">{stage.status} / Stage 0{roadmap.indexOf(stage) + 1}</div>
+            <h3>{stage.title}</h3>
+            <p>{stage.description}</p>
+            <div className="roadmap-skills">{stage.skills.map(skill => <span className="chip" key={skill}>{skill}</span>)}</div>
+            <div className="roadmap-resources">
+              <div className="meta-label">Suggested resources</div>
+              {stage.resources.map(resource => (
+                <a className="text-link" key={resource.url} href={resource.url} target="_blank" rel="noreferrer">{resource.title} <ArrowUpRight size={15} /></a>
+              ))}
+            </div>
+            {project
+              ? <Link className="text-link" href={"/build/" + project.id}>Project: {project.title} <ArrowRight size={16} /></Link>
+              : <div className="roadmap-idea"><p>Suggested idea: {stage.recommendedProject.title}</p><Link className="text-link" href="/build">Browse project guides <ArrowRight size={16} /></Link></div>}
           </div>
-          {project
-            ? <Link className="text-link" href={"/build/" + project.id}>Project: {project.title} <ArrowRight size={16} /></Link>
-            : <div className="roadmap-idea"><p>Suggested idea: {stage.recommendedProject.title}</p><Link className="text-link" href="/build">Browse project guides <ArrowRight size={16} /></Link></div>}
         </div>
       </div>
     </section>

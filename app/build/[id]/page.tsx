@@ -3,6 +3,7 @@ import { notFound } from "next/navigation";
 import { ArrowLeft, ArrowUpRight } from "lucide-react";
 import { projects } from "@/data/projects";
 import DirectoryIntro from "@/components/DirectoryIntro";
+import ProjectChecklist from "@/components/ProjectChecklist";
 
 export default async function ProjectDetailPage({ params }: { params: Promise<{ id: string }> }) {
   const { id } = await params;
@@ -21,12 +22,7 @@ export default async function ProjectDetailPage({ params }: { params: Promise<{ 
           </section>
           <section className="detail-section">
             <h2>Step by step</h2>
-            {project.steps.map(step => (
-              <div className="detail-step" key={step.step}>
-                <span className="path-number">0{step.step}</span>
-                <div><h3>{step.title}</h3><p>{step.description}</p></div>
-              </div>
-            ))}
+            <ProjectChecklist key={project.id} projectId={project.id} steps={project.steps} />
           </section>
           <section className="detail-section">
             <h2>Expected result</h2>

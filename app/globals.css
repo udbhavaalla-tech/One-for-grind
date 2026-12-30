@@ -352,3 +352,151 @@ main h1, main h2 { font-family: var(--display); font-weight: 400; letter-spacing
   .roadmap-stages button svg { display: none; }
 }
 
+
+
+/* Motion and feedback: animate paint/composite properties without moving document flow. */
+@keyframes enter-copy {
+  from { opacity: .76; transform: translateY(7px); }
+  to { opacity: 1; transform: translateY(0); }
+}
+@keyframes enter-surface {
+  from { opacity: .85; }
+  to { opacity: 1; }
+}
+.route-motion { animation: enter-surface .22s ease-out; }
+.hero-copy > .eyebrow, .hero-title, .hero-description, .hero-actions {
+  animation: enter-copy .48s cubic-bezier(.2,.65,.3,1) both;
+}
+.hero-title { animation-delay: .045s; }
+.hero-description { animation-delay: .09s; }
+.hero-actions { animation-delay: .13s; }
+.hero-figure { animation: enter-surface .55s ease-out both; }
+.scroll-reveal { transition: opacity .5s ease-out, transform .5s cubic-bezier(.2,.65,.3,1); }
+.scroll-reveal[data-reveal="pending"] { opacity: 0; transform: translateY(12px); }
+.scroll-reveal[data-reveal="pending"]:focus-within { opacity: 1; transform: none; }
+.stage-content { animation: enter-copy .26s ease-out both; }
+.motion-progress { height: 4px; border-radius: 8px; background: var(--paper); overflow: hidden; }
+.motion-progress > span, .income-track > span {
+  display: block; height: 100%; background: var(--primary); border-radius: inherit;
+  transform-origin: left center; transition: transform .35s cubic-bezier(.2,.65,.3,1);
+}
+.roadmap-panel > .motion-progress { margin-bottom: 18px; }
+.roadmap-stages button svg { transition: opacity .2s, transform .2s; transform: translateX(-3px); }
+.roadmap-stages button[aria-pressed="true"] svg { transform: translateX(0); }
+
+.desktop-nav .nav-link::after {
+  content: ""; position: absolute; bottom: 17px; left: 0; right: 0; height: 2px;
+  background: var(--primary); transform: scaleX(0); transform-origin: left center;
+  transition: transform .2s ease;
+}
+.desktop-nav .nav-link:hover::after, .desktop-nav .nav-link:focus-visible::after,
+.desktop-nav .nav-link[aria-current="page"]::after { transform: scaleX(1); }
+.search-link, .menu-toggle, .button-primary, .button-quiet, .map-controls button,
+.subtle-button { min-height: 40px; }
+.search-link:active, .menu-toggle:active, .button-primary:active, .button-quiet:active,
+.subtle-button:active, .map-controls button:active { transform: translateY(1px); }
+.search-link, .menu-toggle { transition: background .18s, border-color .18s, transform .18s; }
+.text-link svg, .tool-item .row-arrow { transition: transform .2s ease; }
+@media (hover: hover) {
+  .text-link:hover svg, .tool-item:hover .row-arrow { transform: translate(3px, -2px); }
+  .directory-card { transition: border-color .2s, background .2s; }
+  .directory-card:hover { border-color: #9daf9e; background: #fafbf3; }
+  .path-card:hover .path-icon, .tool-item:hover .path-icon { background: #c8ddce; }
+}
+.path-icon { transition: background .2s; }
+.mobile-nav[hidden] { display: none !important; }
+@media (max-width: 900px) {
+  .desktop-nav { display: none; }
+  .menu-toggle { display: inline-flex; min-width: 42px; }
+  .mobile-nav:not([hidden]) {
+    display: grid; grid-template-columns: repeat(2, minmax(0, 1fr)); gap: 4px 12px;
+    padding: 8px max(24px, calc((100% - 1320px) / 2)) 16px;
+    border-top: 1px solid var(--border); background: var(--background);
+    animation: enter-surface .18s ease-out;
+  }
+  .mobile-nav .nav-link { padding: 12px; border-radius: 6px; }
+  .mobile-nav .nav-link::after { display: none; }
+  .mobile-nav .nav-link[aria-current="page"] { background: var(--accent-soft); color: var(--primary); }
+}
+@media (max-width: 700px) {
+  .mobile-nav:not([hidden]) { padding-inline: 18px; }
+}
+.project-checklist .motion-progress { margin-bottom: 6px; }
+.checklist-summary { display: flex; align-items: center; justify-content: space-between; gap: 12px; }
+.checklist-summary p, .progression-intro { margin: 0; color: var(--muted); font-size: 14px; }
+.subtle-button { border: 0; color: var(--primary); font-size: 13px; font-weight: 650; padding: 6px 10px; border-radius: 6px; background: transparent; }
+.subtle-button:hover:not(:disabled) { background: var(--accent-soft); }
+.subtle-button:disabled { color: var(--muted); opacity: .6; cursor: default; }
+.checklist-step {
+  display: flex; align-items: flex-start; gap: 13px; padding: 16px 8px;
+  border-bottom: 1px solid var(--border); border-radius: 5px;
+  cursor: pointer; transition: background .2s;
+}
+.checklist-step:hover, .checklist-step[data-complete="true"] { background: var(--accent-soft); }
+.checklist-step input { accent-color: var(--primary); width: 18px; height: 18px; margin: 2px 0 0; flex: none; }
+.checklist-step .path-number { margin-top: 4px; }
+.checklist-step strong, .checklist-description { display: block; }
+.checklist-description { color: var(--muted); font-size: 15px; line-height: 1.5; margin-top: 3px; }
+.income-progression { margin-bottom: 55px; }
+.income-progression h2 { font-size: clamp(34px, 4vw, 52px); line-height: 1.1; margin: 6px 0; }
+.income-stages {
+  position: relative; display: grid; grid-template-columns: repeat(5, minmax(0, 1fr));
+  gap: 8px; margin-top: 24px;
+}
+.income-track {
+  position: absolute; top: 20px; left: 10%; right: 10%; height: 3px;
+  background: var(--border); border-radius: 3px; pointer-events: none;
+}
+.income-stages button {
+  position: relative; display: flex; align-items: center; flex-direction: column; gap: 5px;
+  text-align: center; padding: 0 6px 12px; border: 1px solid transparent; border-radius: 8px;
+  color: var(--muted); transition: background .2s, border-color .2s;
+}
+.income-stages button:hover { background: var(--paper); }
+.income-stages button[aria-pressed="true"] { color: var(--primary); background: var(--accent-soft); border-color: #b7c9bb; }
+.income-number {
+  display: grid; place-items: center; width: 40px; height: 40px; flex: none;
+  background: var(--surface); border: 1px solid var(--border); border-radius: 50%;
+  font: 12px var(--font-geist-mono), monospace;
+}
+.income-stages button[aria-pressed="true"] .income-number { color: var(--primary-foreground); background: var(--primary); border-color: var(--primary); }
+.income-description { font-size: 13px; line-height: 1.4; }
+.income-panel {
+  display: flex; justify-content: space-between; align-items: center; gap: 16px;
+  margin-top: 16px; padding: 20px; border: 1px solid var(--border);
+  border-radius: 10px; background: var(--surface);
+}
+.income-panel h3 { font-family: var(--display); font-size: 25px; margin: 3px 0; }
+.income-panel p { color: var(--muted); margin: 0; line-height: 1.5; }
+.income-panel button { flex: none; }
+@media (max-width: 700px) {
+  .income-stages { grid-template-columns: 1fr; gap: 4px; }
+  .income-track { top: 20px; bottom: 20px; left: 20px; right: auto; height: auto; width: 3px; }
+  .income-track > span { width: 100%; transform: scaleY(var(--stage-progress, 0)); transform-origin: center top; }
+  .income-stages button { flex-direction: row; text-align: left; padding: 5px; gap: 10px; flex-wrap: wrap; }
+  .income-number { width: 30px; height: 30px; }
+  .income-description { flex: 1 1 100px; }
+  .income-panel { flex-wrap: wrap; }
+}
+@media (prefers-reduced-motion: reduce) {
+  .scroll-reveal[data-reveal="pending"] { opacity: 1; transform: none; }
+}
+
+
+@media (max-width: 900px) {
+  .mobile-nav:not([hidden]) {
+    position: absolute; top: 100%; left: 0; right: 0;
+    max-height: calc(100dvh - 70px); overflow-y: auto;
+    border-bottom: 1px solid var(--border); box-shadow: 0 8px 16px #202c2912;
+  }
+  .mobile-nav .nav-link { min-height: 44px; display: flex; align-items: center; }
+}
+@media (max-width: 700px) {
+  .menu-toggle, .search-link, .map-controls button { min-height: 44px; }
+}
+.path-card:focus-visible { outline-offset: -4px; }
+main [id] { scroll-margin-top: 90px; }
+@media (prefers-reduced-motion: reduce) {
+  *, *::before, *::after { animation-delay: 0s !important; }
+}
+
