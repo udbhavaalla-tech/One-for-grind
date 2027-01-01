@@ -1,3 +1,4 @@
+import Link from "next/link";
 import DirectoryIntro from "@/components/DirectoryIntro";
 export default function InvestPage() {
   const topics = [
@@ -43,6 +44,10 @@ export default function InvestPage() {
         ))}
       </div>
 
+      <div className="discovery-links">
+        <Link className="text-link" href="/learn">Browse learning resources →</Link>
+        <Link className="text-link" href="/earn">Explore earning pathways →</Link>
+      </div>
       <div className="bg-surface border border-border p-8 rounded-xl">
         <div className="flex items-start gap-4">
           <span className="text-2xl">ℹ️</span>

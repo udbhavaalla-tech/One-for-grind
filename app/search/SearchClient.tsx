@@ -11,17 +11,22 @@ import { opportunities } from "@/data/opportunities";
 import DirectoryIntro from "@/components/DirectoryIntro";
 
 const entries = [
-  ...resources.map(item => ({ id: item.id, title: item.title, description: item.description, type: "Resources", href: item.url, external: true })),
-  ...projects.map(item => ({ id: item.id, title: item.title, description: item.description, type: "Projects", href: "/build/" + item.id, external: false })),
-  ...tools.map(item => ({ id: item.id, title: item.name, description: item.description, type: "Tools", href: item.url, external: true })),
-  ...opportunities.map(item => ({ id: item.id, title: item.title, description: item.organization, type: "Opportunities", href: item.url, external: true })),
+  ...resources.map(item => ({ id: item.id, title: item.title, description: item.description, type: "Resources", keywords: [item.category, item.subcategory, item.provider, item.difficulty, ...item.tags], href: item.url, external: true })),
+  ...projects.map(item => ({ id: item.id, title: item.title, description: item.description, type: "Projects", keywords: [item.category, item.difficulty, ...item.skillsRequired], href: "/build/" + item.id, external: false })),
+  ...tools.map(item => ({ id: item.id, title: item.name, description: item.description, type: "Tools", keywords: [item.category, item.bestFor, item.pricing], href: item.url, external: true })),
+  ...opportunities.map(item => ({ id: item.id, title: item.title, description: item.organization, type: "Opportunities", keywords: [item.category, item.organization, item.eligibility], href: item.url, external: true })),
 ];
 
 export default function SearchClient({ initialQuery }: { initialQuery: string }) {
   const [query, setQuery] = useState(initialQuery);
+  const [type, setType] = useState("All");
   const router = useRouter();
   const term = query.trim().toLowerCase();
-  const matches = term ? entries.filter(item => (item.title + " " + item.description + " " + item.type).toLowerCase().includes(term)) : [];
+  const words = term.split(/\s+/).filter(Boolean);
+  const matches = term ? entries.filter(item => {
+    const text = [item.title, item.description, item.type, ...item.keywords].join(" ").toLowerCase();
+    return (type === "All" || item.type === type) && words.every(word => text.includes(word));
+  }) : [];
 
   function submit(event: FormEvent<HTMLFormElement>) {
     event.preventDefault();
@@ -38,8 +43,12 @@ export default function SearchClient({ initialQuery }: { initialQuery: string })
         </label>
         <button className="button-primary" type="submit"><Search size={17} /> Search</button>
       </form>
+      {term && <div className="search-types" role="group" aria-label="Result type">
+        {["All", "Resources", "Projects", "Tools", "Opportunities"].map(value =>
+          <button key={value} type="button" className="button-quiet" aria-pressed={type === value} onClick={() => setType(value)}>{value}</button>)}
+      </div>}
       {!term ? <div className="empty-state">Enter a topic, title or tool name to get started.</div> :
-        !matches.length ? <div className="empty-state">No results for &quot;{query}&quot;. Try another term.</div> :
+        !matches.length ? <div className="empty-state">No results for &quot;{query}&quot;. Try another term or select All.</div> :
         <div className="search-results">
           <p className="result-count" aria-live="polite">{matches.length} results</p>
           {["Resources", "Projects", "Tools", "Opportunities"].map(type => {

@@ -2,7 +2,15 @@
 
 import { useState, type CSSProperties } from "react";
 import { ArrowRight } from "lucide-react";
+import Link from "next/link";
 
+const nextActions = [
+  { href: "/learn", label: "Find learning resources" },
+  { href: "/build", label: "Explore project guides" },
+  { href: "/tools", label: "Explore workflow tools" },
+  { href: "/opportunities", label: "Browse opportunities" },
+  { href: "/invest", label: "Explore finance foundations" },
+];
 const stages = [
   { title: "Skill", description: "Master a tool or concept.", action: "Choose one skill and practice it with a small exercise." },
   { title: "Portfolio", description: "Curate your best work.", action: "Collect a few examples that show what you can do." },
@@ -33,6 +41,7 @@ export default function IncomeProgression() {
         <div key={active} className="stage-content">
           <div className="meta-label">Step {active + 1} / {stages.length}</div>
           <h3>{stage.title}</h3><p>{stage.action}</p>
+          <Link className="text-link" href={nextActions[active].href}>{nextActions[active].label} <ArrowRight size={16} /></Link>
         </div>
         {active < stages.length - 1 && <button type="button" className="button-quiet" onClick={() => setActive(active + 1)}>Next step <ArrowRight size={16} /></button>}
       </div>

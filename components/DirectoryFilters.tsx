@@ -18,3 +18,8 @@ export function FilterSelect({ label, value, onChange, options }: { label: strin
   );
 }
 
+
+export function ResetFilters({ active, onReset }: { active: boolean; onReset: () => void }) {
+  if (!active) return null;
+  return <button type="button" className="button-quiet filter-reset" onClick={onReset}>Clear filters</button>;
+}

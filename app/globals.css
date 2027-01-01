@@ -185,7 +185,7 @@ main h1, main h2 { font-family: var(--display); font-weight: 400; letter-spacing
   .figure-top, .figure-caption { font-size: 8px; }
 }
 @media (prefers-reduced-motion: reduce) {
-  *, *::before, *::after { scroll-behavior: auto !important; animation-duration: .01ms !important; transition-duration: .01ms !important; }
+  *, *::before, *::after { scroll-behavior: auto !important; animation: none !important; transition: none !important; }
 }
 
 
@@ -500,3 +500,10 @@ main [id] { scroll-margin-top: 90px; }
   *, *::before, *::after { animation-delay: 0s !important; }
 }
 
+
+.filter-reset { margin: 0 0 1rem; }
+.discovery-links { display: flex; flex-wrap: wrap; gap: .75rem 1.5rem; margin-top: 1rem; }
+
+.search-types { display: flex; flex-wrap: wrap; gap: .5rem; margin: 1rem 0; }
+.search-types button[aria-pressed="true"] { border-color: var(--accent, currentColor); font-weight: 700; }
+.discovery-links { margin-bottom: 1.5rem; }
